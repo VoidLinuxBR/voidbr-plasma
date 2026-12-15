@@ -84,15 +84,9 @@ post_install() {
 		return 0
 	fi
 
-	if [ -z "${VOIDBR_INSTALLER:-}" ]; then
-		if [ -n "$user" ]; then
-			log "Aplicando configuracoes para $user"
-			/usr/local/bin/voidbr-copy-skel-inc --user "$user" --force --quiet || true
-		fi
-
-		log "Ativando serviços"
-		/usr/local/bin/vservice add sddm --quiet || true
-	fi
+	# A cópia do skel para o usuário e o gerenciador de login ficam no post_install
+	# do voidbr-plasma-config, que é o pacote que traz o skel (assim rodam também
+	# quando só ele é atualizado).
 
 	log "${YELLOW}Instalação completa. Reinicie o sistema...${RESET}"
 }

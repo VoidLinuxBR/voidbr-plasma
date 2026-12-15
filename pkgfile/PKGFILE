@@ -37,6 +37,7 @@ depends=(
 	# voidbr-dracula-theme
 	# voidbr-professional-theme
 	voidbr-tokyo-theme
+	papirus-icon-theme # Papirus-Dark: tema de ícones do kdeglobals (painel, menu)
 	voidbr-plasma-config
 )
 backup=()
